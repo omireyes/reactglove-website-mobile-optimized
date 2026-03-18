@@ -42,6 +42,7 @@ const SPONSORS = [
 /* ── Navbar ── */
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -52,18 +53,18 @@ function Navbar() {
   return (
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
-      background: scrolled ? 'rgba(255,255,255,0.97)' : 'transparent',
-      backdropFilter: scrolled ? 'blur(12px)' : 'none',
-      borderBottom: scrolled ? '1px solid #e2e8f0' : '1px solid transparent',
+      background: scrolled || mobileOpen ? 'rgba(255,255,255,0.97)' : 'transparent',
+      backdropFilter: scrolled || mobileOpen ? 'blur(12px)' : 'none',
+      borderBottom: scrolled || mobileOpen ? '1px solid #e2e8f0' : '1px solid transparent',
       transition: 'all 0.2s ease',
     }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', height: 64, gap: 32 }}>
+      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', height: 64, gap: 32, justifyContent: 'space-between' }}>
         <a href="#home" style={{ textDecoration: 'none', flexShrink: 0 }}>
-          <span style={{ fontSize: 22, fontWeight: 800, color: scrolled ? '#0f172a' : '#fff', letterSpacing: '-0.5px' }}>
-            React<span style={{ color: scrolled ? '#0D9488' : '#2dd4bf' }}>Glove</span>
+          <span style={{ fontSize: 22, fontWeight: 800, color: scrolled || mobileOpen ? '#0f172a' : '#fff', letterSpacing: '-0.5px' }}>
+            React<span style={{ color: scrolled || mobileOpen ? '#0D9488' : '#2dd4bf' }}>Glove</span>
           </span>
         </a>
-        <div style={{ display: 'flex', gap: 28, alignItems: 'center', marginLeft: 'auto' }}>
+        <div className="desktop-nav-links" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
           {NAV_LINKS.map(link => (
             <a key={link.href} href={link.href} style={{ textDecoration: 'none', color: scrolled ? '#64748b' : '#cbd5e1', fontSize: 15, fontWeight: 500 }}
               onMouseEnter={e => (e.target.style.color = scrolled ? '#0D9488' : '#fff')}
@@ -77,6 +78,23 @@ function Navbar() {
             Get Involved
           </a>
         </div>
+        
+        <button className="mobile-menu-btn" onClick={() => setMobileOpen(!mobileOpen)} style={{ color: scrolled || mobileOpen ? '#0f172a' : '#fff' }}>
+          <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {mobileOpen ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
+          </svg>
+        </button>
+      </div>
+
+      <div className={`mobile-nav ${mobileOpen ? 'open' : ''}`}>
+        {NAV_LINKS.map(link => (
+          <a key={link.href} href={link.href} onClick={() => setMobileOpen(false)} style={{ textDecoration: 'none' }}>
+            {link.label}
+          </a>
+        ))}
+        <a href="#contact" onClick={() => setMobileOpen(false)} style={{ textDecoration: 'none', marginTop: 12, background: '#0D9488', color: '#fff', padding: '12px', borderRadius: 8, textAlign: 'center' }}>
+          Get Involved
+        </a>
       </div>
     </nav>
   );
@@ -131,7 +149,7 @@ function HeroSection() {
           Reacting to Parkinson's disease, one tremor at a time.
         </p>
 
-        <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
+        <div className="hero-buttons" style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
           <a href="#about" style={{ background: '#2dd4bf', color: '#0f172a', padding: '14px 36px', borderRadius: 10, textDecoration: 'none', fontSize: 16, fontWeight: 600, border: '2px solid transparent', textShadow: 'none', boxSizing: 'border-box' }}
             onMouseEnter={e => (e.target.style.background = '#14b8a6')}
             onMouseLeave={e => (e.target.style.background = '#2dd4bf')}>
@@ -189,7 +207,7 @@ function AboutSection() {
             Designed for people who need it most.
           </h2>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 28 }}>
+        <div className="about-cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 28 }}>
           {cards.map(card => (
             <div key={card.title} style={{ background: '#fff', borderRadius: 16, padding: 40, border: '1px solid #e2e8f0', boxShadow: '0 4px 12px rgba(0,0,0,0.04)', textAlign: 'center' }}>
               <div style={{ width: 48, height: 48, background: '#f0fdfa', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
@@ -319,7 +337,7 @@ function ScrollingCodeBlock() {
 function MissionSection() {
   return (
     <section style={{ background: '#0f172a', padding: '80px 24px' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 64, alignItems: 'center' }}>
+      <div className="mission-grid" style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 64, alignItems: 'center' }}>
         <div>
           <span style={{ color: '#2dd4bf', fontSize: 13, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Our Mission</span>
           <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 800, color: '#fff', margin: '16px 0 24px', letterSpacing: '-1.5px', lineHeight: 1.15 }}>
@@ -384,7 +402,7 @@ function TeamSection() {
           </div>
           
           {/* Bottom Row: 2 people */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(280px, 315px))', gap: 28, justifyContent: 'center', width: '100%' }}>
+          <div className="team-bottom-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(280px, 315px))', gap: 28, justifyContent: 'center', width: '100%' }}>
             {TEAM.slice(3).map(member => (
               <div key={member.name} style={{ textAlign: 'center', padding: '36px 24px', background: '#f8fafc', borderRadius: 16, border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 {member.photo ? (
@@ -518,7 +536,7 @@ function Footer() {
               Anti-tremor glove for those living with Parkinson's disease and neuromuscular conditions. One tremor at a time.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 64 }}>
+          <div className="footer-links-container" style={{ display: 'flex', gap: 64 }}>
             {Object.entries(footerLinks).map(([heading, links]) => (
               <div key={heading}>
                 <h4 style={{ color: '#fff', fontWeight: 600, fontSize: 13, margin: '0 0 16px', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{heading}</h4>
